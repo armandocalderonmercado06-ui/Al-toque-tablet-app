@@ -71,6 +71,21 @@ test('serves the campus location logo used by the home carousel', async (t) => {
   assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
 });
 
+test('opens the supplied mobile PartyKub game from the home logo', async () => {
+  const [page, stylesheet] = await Promise.all([
+    readFile(join(process.cwd(), 'Al-toque-pe-mejorado.html'), 'utf8'),
+    readFile(join(process.cwd(), 'partykub-game.css'), 'utf8')
+  ]);
+
+  assert.match(page, /aria-label="Abrir juego PartyKub"/);
+  assert.match(page, /onClick=\{\(\) => setIsPartyKubOpen\(true\)\}/);
+  assert.match(page, /src="https:\/\/parykub\.onrender\.com\/movil\.html"/);
+  assert.match(page, /allow="accelerometer; gyroscope; autoplay; clipboard-write; fullscreen; screen-wake-lock"/);
+  assert.match(page, /aria-label="Cerrar juego PartyKub"/);
+  assert.match(stylesheet, /\.partykub-game-overlay\s*\{[^}]*position:\s*fixed;[^}]*inset:\s*0;/s);
+  assert.match(stylesheet, /\.partykub-game-frame\s*\{[^}]*height:\s*100dvh;/s);
+});
+
 test('uses the supplied full-width photos in each PartyKub gallery card', async () => {
   const [page, stylesheet] = await Promise.all([
     readFile(join(process.cwd(), 'Al-toque-pe-mejorado.html'), 'utf8'),

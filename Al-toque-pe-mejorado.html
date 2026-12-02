@@ -8657,7 +8657,7 @@
                 type="button"
                 onClick={() => setIsPartyKubOpen(true)}
                 aria-label="Abrir juego PartyKub"
-                title="Jugar Rummikub de integración"
+                title="Jugar PartyKub"
                 className="partykub-launcher"
               >
                 <img src="/partykub-logo.png" alt="" aria-hidden="true" />
@@ -8893,7 +8893,27 @@
               ))}
             </div>
           </div>
-          {isPartyKubOpen && <RummikubGame onClose={() => setIsPartyKubOpen(false)} />}
+          {isPartyKubOpen && ReactDOM.createPortal(
+            <div className="partykub-game-overlay" role="dialog" aria-modal="true" aria-label="Juego PartyKub">
+              <iframe
+                className="partykub-game-frame"
+                src="https://parykub.onrender.com/movil.html"
+                title="PartyKub: juego de Rummikub"
+                allow="accelerometer; gyroscope; autoplay; clipboard-write; fullscreen; screen-wake-lock"
+                allowFullScreen
+              />
+              <button
+                type="button"
+                className="partykub-game-close"
+                onClick={() => setIsPartyKubOpen(false)}
+                aria-label="Cerrar juego PartyKub"
+                title="Volver a Al Toque"
+              >
+                ×
+              </button>
+            </div>,
+            document.body
+          )}
         </div>
       );
     }
